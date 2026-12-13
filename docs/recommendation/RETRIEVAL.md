@@ -25,4 +25,5 @@ The eligible relation still spans matching public inventory before source limits
 
 The subsequent [candidate hash budget](CANDIDATE-HASHING.md) defers deduplication hashing until after source selection. It preserves the features and source order above, while the eligible relation now carries published body values. Its larger-inventory observations and temporary-storage tradeoff are recorded separately; the inventory scan remains an open scaling prerequisite.
 
+[Negative-feedback filtering](SUPPRESSION.md) adds a third statement-local viewer relation: distinct post IDs from retained current-generation Less/Skip events when personalization is enabled. These posts are excluded before source limits, rather than consuming slots and being removed only during final hydration. The measured comparison above predates this addition; it does not establish the updated query's latency or capacity.
 [Active author membership](AUTHOR-ELIGIBILITY.md) also avoids a measured inventory/profile nested loop. It retains the author-state gate and records its query-plan evidence and operating limits separately.
